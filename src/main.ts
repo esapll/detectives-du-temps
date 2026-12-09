@@ -64,11 +64,43 @@ function start(i: number, l: number) {
   const board = $('#board');
   board.hidden = false; board.classList.remove('done');
   board.style.setProperty('--img', lv.url!);
+  bitmap(lv, board).then((u) => { if (G.lv === lv && u) board.style.setProperty('--img', `url("${u}")`); });
   newPuzzle();
   bubble('Étape 1 : le puzzle', l
     ? "Attention, certaines pièces sont à l'envers ! Touche une pièce, puis le bouton jaune pour la retourner. Glisse les pièces pour les échanger."
     : 'Remets les pièces à leur place. Glisse une pièce sur une autre, ou touche deux pièces pour les échanger.');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/**
+ * Les pièces du puzzle affichent toutes la même scène, agrandie. En SVG (grain, ombres…),
+ * le navigateur doit la redessiner dans chaque pièce à chaque toucher : c'est lent sur tablette.
+ * On la transforme donc une fois pour toutes en image ordinaire, à la taille du plateau.
+ */
+const bitmaps = new Map<Level, Map<number, Promise<string | null>>>();
+function bitmap(lv: Level, board: HTMLElement): Promise<string | null> {
+  const W = Math.min(2400, Math.round((board.clientWidth || 600) * (window.devicePixelRatio || 1)));
+  const H = Math.round((W * 3) / 4);
+  const byW = bitmaps.get(lv) ?? new Map<number, Promise<string | null>>();
+  bitmaps.set(lv, byW);
+  let p = byW.get(W);
+  if (!p) {
+    p = new Promise<string | null>((res) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const cv = document.createElement('canvas');
+          cv.width = W; cv.height = H;
+          cv.getContext('2d')!.drawImage(img, 0, 0, W, H);
+          cv.toBlob((b) => res(b ? URL.createObjectURL(b) : null), 'image/jpeg', 0.92);
+        } catch { res(null); }
+      };
+      img.onerror = () => res(null);
+      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(lv.full!.replace('<svg ', `<svg width="${W}" height="${H}" `))}`;
+    });
+    byW.set(W, p);
+  }
+  return p;
 }
 
 function newPuzzle() {
