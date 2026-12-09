@@ -16,6 +16,8 @@ button.main{background:var(--blue);border-color:var(--blue);color:light-dark(#ff
 .stars{color:var(--gold);letter-spacing:1px}.stars .e{color:var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.brand{display:flex;gap:clamp(12px,2vw,20px);align-items:flex-start}
+.logo{flex:none;width:clamp(60px,11vw,108px);height:auto;filter:drop-shadow(0 6px 10px rgba(15,24,48,.22))}
 .top h1{font-size:clamp(32px,5.5vw,52px);color:var(--blue)}
 .top p{margin:8px 0 0;color:var(--soft);max-width:60ch}
 .lvl{display:flex;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px}
