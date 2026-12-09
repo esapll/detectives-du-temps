@@ -1,0 +1,12 @@
+{
+  "name": "Les Détectives du Temps",
+  "short_name": "Détectives",
+  "description": "Puzzles d'histoire et objets anachroniques à trouver, pour les enfants.",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4ecdc",
+  "theme_color": "#1f4fa3",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

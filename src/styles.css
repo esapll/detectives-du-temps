@@ -1,0 +1,82 @@
+/* VOICE: joyeux, clair, encourageant — un enfant de 6 ans doit tout comprendre sans lire.
+   IDEA: la carte d'un musée-détective : on recolle un tableau d'histoire, puis on enquête dessus.
+   PICTURE: la scène illustrée elle-même, grande, d'abord en pièces puis entière.
+   COLOUR and TYPE: papyrus chaud, bleu profond (esprit Procida), or et rouge vif pour les trouvailles ; Fredoka + Nunito.
+   LAYOUT: une colonne : barre d'époque, plateau 4:3, panneau d'actions en dessous ; côte à côte au-delà de 980px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4ecdc,#0f1830);--ink:light-dark(#1c2540,#f1ead9);--soft:light-dark(#5b6380,#aab3cf);--card:light-dark(#fffaf0,#18254a);--line:light-dark(#e2d5bb,#2a3a66);--blue:light-dark(#1f4fa3,#86aef5);--gold:#e3a72f;--red:#d4452f;--ok:#2f9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+button{font:700 17px Fredoka,Nunito,sans-serif;min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.main{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1830)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px)}
+[hidden]{display:none!important}
+.stars{color:var(--gold);letter-spacing:1px}.stars .e{color:var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.top h1{font-size:clamp(32px,5.5vw,52px);color:var(--blue)}
+.top p{margin:8px 0 0;color:var(--soft);max-width:60ch}
+.lvl{display:flex;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px}
+.lvl button{border:0;background:none;min-height:44px}
+.lvl button[aria-pressed=true]{background:var(--gold);color:#2a1a00}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.th{border-radius:20px;overflow:hidden;background:var(--card);border:2px solid var(--line)}
+.th .im{aspect-ratio:4/3;background-size:cover;position:relative}
+.th .im::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 32.5%,rgba(255,255,255,.75) 33%,transparent 33.5%,transparent 66%,rgba(255,255,255,.75) 66.5%,transparent 67%),linear-gradient(0deg,transparent 32.5%,rgba(255,255,255,.75) 33%,transparent 33.5%,transparent 66%,rgba(255,255,255,.75) 66.5%,transparent 67%)}
+.th .tx{padding:12px 14px 14px}
+.th h3{font-size:22px}
+.th small{display:block;color:var(--soft);font:600 14px Nunito,sans-serif;margin:2px 0 10px}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lv button{display:grid;gap:0;padding:6px 8px;min-height:56px;line-height:1.2;font-size:16px}
+.lv button:hover{border-color:var(--blue)}
+.lv .stars{font-size:15px}
+.note{color:var(--soft);font-size:15px;margin-top:18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:16px}
+.bar h2{font-size:clamp(26px,4vw,36px)}
+.bar small{color:var(--soft);font-weight:700}
+.steps{display:flex;gap:6px;margin-left:auto}
+.steps span{font:600 14px Fredoka,sans-serif;padding:6px 12px;border-radius:99px;border:2px solid var(--line);color:var(--soft)}
+.steps span.on{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1830)}
+.play{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.play{grid-template-columns:minmax(0,1fr) 320px}}
+.stage{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#3a2a17;box-shadow:0 14px 30px -16px rgba(20,20,40,.55);border:6px solid #6b4a24}
+.board{position:absolute;inset:0;display:grid;gap:3px;touch-action:none;transition:gap .4s}
+.board.done{gap:0}
+.tile{position:relative;overflow:hidden;border-radius:4px;cursor:grab;transition:box-shadow .15s,transform .15s}
+.pic{position:absolute;inset:0;background-image:var(--img);transition:transform .35s}
+.pic.f{transform:rotate(180deg)}
+.tile.sel{box-shadow:inset 0 0 0 4px var(--gold),0 0 0 3px var(--gold);z-index:2}
+.tile.drag{z-index:5;pointer-events:none;box-shadow:0 12px 24px rgba(0,0,0,.45);transition:none;cursor:grabbing}
+.tile.ok{cursor:default;border-radius:0}
+.tile.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.06)}}
+.rot{position:absolute;left:50%;top:50%;width:52px;height:52px;min-height:0;padding:0;margin:-26px 0 0 -26px;border-radius:50%;background:var(--gold);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.35);z-index:3}
+.rot svg{width:28px;height:28px}
+.scene{position:absolute;inset:0}
+.scene svg{width:100%;height:100%;display:block;cursor:pointer}
+.ring{fill:none;stroke:var(--red);stroke-width:5;transform-box:fill-box;transform-origin:center;animation:draw .6s ease-out}
+.ring.no{stroke:#fff;stroke-width:4;stroke-dasharray:8 6;opacity:0;animation:fade 1.1s}
+.ring.hint{stroke:var(--gold);stroke-width:6;stroke-dasharray:12 8;animation:pulse 1s 3}
+@keyframes draw{from{opacity:0;transform:scale(1.6)}}
+@keyframes fade{20%{opacity:1}100%{opacity:0}}
+@keyframes pulse{50%{opacity:.2}}
+.side{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.bubble{font-size:18px;min-height:96px}
+.bubble b{font-family:Fredoka,sans-serif;font-weight:600;display:block;font-size:22px;margin-bottom:2px}
+.bubble.good b{color:var(--ok)}.bubble.bad b{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row button{flex:1 1 auto}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot{border:2px dashed var(--line);border-radius:14px;min-height:64px;display:grid;place-items:center;text-align:center;padding:6px;font:600 15px Fredoka,sans-serif;color:var(--soft)}
+.slot.got{border:2px solid var(--red);color:var(--ink);background:light-dark(#fdeee9,#3a2033)}
+.model img{width:100%;border-radius:10px;display:block}
+.meta{color:var(--soft);font-weight:700;font-size:15px}
+.ov{position:fixed;inset:0;background:rgba(10,15,35,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.win{background:var(--card);border-radius:24px;padding:28px 24px;max-width:440px;width:100%;text-align:center;border:3px solid var(--gold);animation:pop .4s}
+.win h2{font-size:clamp(30px,6vw,42px);color:var(--blue)}
+.win .big{font-size:54px;letter-spacing:6px;margin:8px 0}
+.win p{margin:0 0 18px}
+.win .row button{flex:1 1 160px}

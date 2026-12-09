@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les Détectives du Temps</title>
+<meta name="claude:search" content="Jeu éducatif pour enfants : on reconstitue d'abord une image d'histoire comme un puzzle, puis on cherche les trois objets anachroniques cachés dedans. Huit époques illustrées sur deux niveaux : Égyptiens, Romains, chevaliers, Far West, Napoléon, Inde, Chine et Amérindiens. Pièces à échanger et à retourner, textes lus à voix haute, étoiles à gagner. Aussi appelé jeu des intrus, cherche-et-trouve historique.">
+<meta name="theme-color" content="#1f4fa3">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<main id="home" class="wrap">
+  <div class="top">
+    <div>
+      <h1>Les Détectives du Temps</h1>
+      <p>Recolle l'image en pièces, puis mène l'enquête : trois objets se sont glissés dans la mauvaise époque. Au niveau 2, des pièces sont à l'envers et les intrus se cachent mieux.</p>
+    </div>
+    <div class="lvl" role="group" aria-label="Nombre de pièces">
+      <button data-n="3" aria-pressed="true">9 pièces</button>
+      <button data-n="4" aria-pressed="false">16 pièces</button>
+    </div>
+  </div>
+  <div class="themes" id="themes"></div>
+  <p class="note">Les étoiles gagnées restent enregistrées sur cet appareil.</p>
+</main>
+
+<main id="game" class="wrap" hidden>
+  <div class="bar">
+    <button id="back">← Époques</button>
+    <div><h2 id="gname"></h2><small id="gera"></small></div>
+    <div class="steps"><span id="st1">1 · Puzzle</span><span id="st2">2 · Enquête</span></div>
+  </div>
+  <div class="play">
+    <div class="stage" id="stage"><div class="board" id="board"></div><div class="scene" id="scene" hidden></div></div>
+    <div class="side">
+      <div class="card bubble" id="bubble" aria-live="polite"></div>
+      <div id="pz" class="side">
+        <div class="row"><button id="peek">Voir le modèle</button><button id="reshuf">Remélanger</button></div>
+        <div class="card model" id="model" hidden><img id="modelimg" alt="Image modèle du puzzle"></div>
+        <div class="meta" id="moves"></div>
+      </div>
+      <div id="fd" class="side" hidden>
+        <div class="slots" id="slots"></div>
+        <div class="row"><button id="hint">Un indice</button><button id="again">Réécouter</button></div>
+        <div class="meta" id="tries"></div>
+      </div>
+      <div class="row"><button id="voice" aria-pressed="true">Voix : oui</button></div>
+    </div>
+  </div>
+</main>
+
+<div class="ov" id="ov" hidden><div class="win"><h2>Bravo, détective !</h2><div class="big stars" id="ws"></div><p id="wp"></p><div class="row"><button id="wnext" class="main">Suivant</button><button id="whome">Toutes les époques</button></div></div></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
