@@ -1,5 +1,6 @@
 import { sky, rep, A, D, P, glyph } from '../art/kit';
 import type { Theme } from '../types';
+import V from './v2/inde';
 
 // Deux niveaux : L[0] = niveau 1, L[1] = niveau 2.
 // Chaque intrus est un groupe A(index, svg) ; chaque leurre un groupe D(index, svg).
@@ -37,6 +38,6 @@ ${A(0,`<ellipse cx="130" cy="402" rx="6" ry="4" fill="#f3c33a"/><circle cx="134"
 a:[{n:'Canard en plastique',t:"Le canard en plastique, caché parmi les lotus ! C'est un jouet moderne : le plastique a environ 100 ans."},
 {n:'Panneau solaire',t:"Le panneau solaire, sur le toit ! Il transforme le soleil en électricité ; il a moins de 70 ans."},
 {n:'Lampe de poche',t:"La lampe de poche ! Elle marche avec des piles et a environ 125 ans. Autrefois, on s'éclairait avec des lampes à huile."}],
-d:["Les temples hindous, avec leur grande tour pointue, existaient déjà depuis très longtemps.","Piège ! Les cerfs-volants existaient déjà en Inde : les enfants adoraient les faire voler.","En Inde, la vache est un animal respecté : elle se promenait librement.","Les femmes portaient l'eau du fleuve dans des pots en cuivre, posés sur la tête.","On traversait le fleuve Gange en barque.","Le lotus est une fleur qui pousse dans l'eau ; c'est une fleur très importante en Inde."]}]};
+d:["Les temples hindous, avec leur grande tour pointue, existaient déjà depuis très longtemps.","Piège ! Les cerfs-volants existaient déjà en Inde : les enfants adoraient les faire voler.","En Inde, la vache est un animal respecté : elle se promenait librement.","Les femmes portaient l'eau du fleuve dans des pots en cuivre, posés sur la tête.","On traversait le fleuve Gange en barque.","Le lotus est une fleur qui pousse dans l'eau ; c'est une fleur très importante en Inde."]}],V};
 
 export default theme;

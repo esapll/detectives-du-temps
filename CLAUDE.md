@@ -12,7 +12,7 @@ Tout le texte est en français et **lu à voix haute** (l'enfant ne sait pas enc
 npm install
 npm run dev           # serveur local (accessible depuis la tablette sur le réseau)
 npm run check         # types + tests des données + build : à lancer avant chaque commit
-npm run test:e2e      # joue les 16 niveaux en entier dans Chromium (≈ 2 min)
+npm run test:e2e      # joue les 32 scènes en entier dans Chromium (≈ 3 min)
 npm run build:single  # dist-single/index.html : un seul fichier autonome
 ```
 
@@ -21,6 +21,7 @@ Si Chromium n'est pas installé par Playwright : `PW_CHROMIUM=/chemin/vers/chrom
 ## Organisation
 
 - `src/scenes/<époque>.ts` : une époque = 2 niveaux (`L[0]`, `L[1]`), chacun avec son SVG, ses 3 intrus (`a`) et ses leurres (`d`).
+- `src/scenes/v2/<époque>.ts` : une **deuxième scène** pour chaque niveau (`V[0]`, `V[1]`). Le jeu alterne entre `L[l]` et `V[l]` à chaque partie (en commençant par `V`), pour qu'en rejouant les intrus ne soient pas déjà connus (`nextScene` dans `src/game/stars.ts`).
 - `src/art/kit.ts` : outils de dessin partagés (`sky`, `P` pour les personnages, `A`/`D`, `rep`, `shadow`) et `finish()` qui ajoute ombres, grain et lumière.
 - `src/game/` : `puzzle.ts`, `investigate.ts`, `sound.ts` (sons + voix), `stars.ts` (étoiles dans le navigateur).
 - `src/main.ts` : écrans et navigation. `index.html` + `src/styles.css` : interface.
@@ -37,6 +38,6 @@ Si Chromium n'est pas installé par Playwright : `PW_CHROMIUM=/chemin/vers/chrom
 
 ## Ajouter une époque
 
-1. Créer `src/scenes/<id>.ts` sur le modèle d'une époque existante.
+1. Créer `src/scenes/<id>.ts` et `src/scenes/v2/<id>.ts` (deux scènes par niveau) sur le modèle d'une époque existante.
 2. L'ajouter dans `src/scenes/index.ts`.
 3. `npm run check` puis `npm run test:e2e`.

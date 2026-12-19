@@ -1,5 +1,6 @@
 import { sky, rep, A, D, P, glyph } from '../art/kit';
 import type { Theme } from '../types';
+import V from './v2/napoleon';
 
 // Deux niveaux : L[0] = niveau 1, L[1] = niveau 2.
 // Chaque intrus est un groupe A(index, svg) ; chaque leurre un groupe D(index, svg).
@@ -36,6 +37,6 @@ ${D(5,`<path d="M130 340 h40 M150 340 v-30" stroke="#6b3a18" stroke-width="5"/><
 a:[{n:'Ampoule',t:"L'ampoule électrique, cachée parmi les bougies du lustre ! Elle a été inventée il y a environ 145 ans, après Napoléon."},
 {n:'Prise électrique',t:"La prise électrique, au pied du mur ! Sans électricité, il n'y avait pas de prises dans le palais de Napoléon."},
 {n:'Télécommande',t:"La télécommande, posée sur le trône ! Elle sert pour la télévision, qui n'existait pas du tout à l'époque."}],
-d:["Le lustre existait : on y allumait des dizaines de bougies pour éclairer les fêtes.","Les peintres faisaient de grands tableaux pour décorer les palais.","Piège ! Les grandes horloges à balancier existaient déjà à l'époque de Napoléon.","C'est le trône de l'empereur, avec la lettre N comme Napoléon.","On jouait de la harpe dans les salons des palais.","Le globe terrestre existait : on s'en servait pour étudier le monde."]}]};
+d:["Le lustre existait : on y allumait des dizaines de bougies pour éclairer les fêtes.","Les peintres faisaient de grands tableaux pour décorer les palais.","Piège ! Les grandes horloges à balancier existaient déjà à l'époque de Napoléon.","C'est le trône de l'empereur, avec la lettre N comme Napoléon.","On jouait de la harpe dans les salons des palais.","Le globe terrestre existait : on s'en servait pour étudier le monde."]}],V};
 
 export default theme;

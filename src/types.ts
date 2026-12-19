@@ -28,5 +28,8 @@ export interface Theme {
   era: string;
   /** Fin de phrase : « trouve les 3 objets qui n'existaient pas … ». */
   when: string;
+  /** Scène principale de chaque niveau : L[0] = niveau 1, L[1] = niveau 2. */
   L: [Level, Level];
+  /** Deuxième scène de chaque niveau ; le jeu alterne entre L[l] et V[l] à chaque partie. */
+  V: [Level, Level];
 }

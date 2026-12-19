@@ -1,5 +1,6 @@
 import { sky, rep, A, D, P, glyph } from '../art/kit';
 import type { Theme } from '../types';
+import V from './v2/chevaliers';
 
 // Deux niveaux : L[0] = niveau 1, L[1] = niveau 2.
 // Chaque intrus est un groupe A(index, svg) ; chaque leurre un groupe D(index, svg).
@@ -33,6 +34,6 @@ ${A(1,`<path d="M370 349 q10 -14 20 0 l-1 2 h-18Z" fill="#c0392b"/><path d="M375
 a:[{n:'Pommes de terre',t:"Les pommes de terre ! Elles viennent d'Amérique et sont arrivées en Europe après le Moyen Âge. Les chevaliers mangeaient plutôt du pain et de la soupe."},
 {n:'Casque de vélo',t:"Le casque de vélo, sur la tête du petit écuyer ! Il est tout récent. Au Moyen Âge, on portait un bonnet ou un chaperon."},
 {n:'Chaise en plastique',t:"La chaise en plastique, près de la tente ! Le plastique a été inventé il y a environ 100 ans. Au Moyen Âge, on s'asseyait sur des bancs en bois."}],
-d:["Pendant les tournois, les chevaliers se préparaient sous des tentes rayées.","Le tir à l'arc existait : on s'entraînait sur des cibles comme celle-ci.","Au marché, on vendait déjà du pain et du fromage.","Le bouffon amusait le seigneur avec ses blagues et son chapeau à grelots.","Le forgeron tapait le fer sur son enclume pour fabriquer les épées et les fers à cheval."]}]};
+d:["Pendant les tournois, les chevaliers se préparaient sous des tentes rayées.","Le tir à l'arc existait : on s'entraînait sur des cibles comme celle-ci.","Au marché, on vendait déjà du pain et du fromage.","Le bouffon amusait le seigneur avec ses blagues et son chapeau à grelots.","Le forgeron tapait le fer sur son enclume pour fabriquer les épées et les fers à cheval."]}],V};
 
 export default theme;

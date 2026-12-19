@@ -33,14 +33,15 @@ async function solvePuzzle(page: Page) {
 }
 
 test('chaque niveau de chaque époque se termine', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(600_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/');
   const themes = await page.locator('.th').count();
   for (let i = 0; i < themes; i++) {
-    for (let l = 0; l < 2; l++) {
-      await page.locator(`button[data-i="${i}"][data-l="${l}"]`).click();
+    // Chaque niveau deux fois : le jeu alterne entre ses deux scènes.
+    for (let l = 0; l < 4; l++) {
+      await page.locator(`button[data-i="${i}"][data-l="${l % 2}"]`).click();
       await solvePuzzle(page);
       await expect(page.locator('#scene')).toBeVisible({ timeout: 5000 });
       for (let k = 0; k < 3; k++) {
@@ -63,7 +64,8 @@ test('aucun intrus n’est caché sous la zone de clic d’un autre objet', asyn
     const host = document.createElement('div');
     host.style.cssText = 'position:fixed;left:0;top:0;width:600px;height:450px;z-index:99';
     document.body.appendChild(host);
-    (window as any).__detectives.THEMES.forEach((t: any) => t.L.forEach((lv: any, l: number) => {
+    (window as any).__detectives.THEMES.forEach((t: any) => [...t.L, ...t.V].forEach((lv: any, j: number) => {
+      const l = j % 2;
       host.innerHTML = lv.full;
       const svg = host.querySelector('svg')!;
       svg.style.cssText = 'width:600px;height:450px';
@@ -78,7 +80,7 @@ test('aucun intrus n’est caché sous la zone de clic d’un autre objet', asyn
       svg.querySelectorAll<SVGGElement>('[data-a]').forEach((g) => {
         const r = g.getBoundingClientRect();
         const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('[data-a],[data-d]');
-        if (hit !== g) out.push(`${t.id} niveau ${l + 1}, intrus ${g.dataset.a}`);
+        if (hit !== g) out.push(`${t.id} niveau ${l + 1} scène ${j < 2 ? 1 : 2}, intrus ${g.dataset.a}`);
       });
     }));
     host.remove();
