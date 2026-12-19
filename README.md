@@ -2,7 +2,7 @@
 
 Un jeu d'histoire pour les enfants (dès 6 ans) : on recolle une image comme un puzzle, puis on mène l'enquête pour trouver les **3 objets qui n'existaient pas à cette époque**.
 
-**8 époques × 2 niveaux**, et **deux scènes par niveau** (32 illustrations) : Égyptiens, Romains, chevaliers, Far West, Napoléon, Inde, Chine, Amérindiens. Le jeu alterne les scènes d'une partie à l'autre.
+**8 époques × 2 niveaux**, et **deux scènes par niveau** (32 illustrations) : Égyptiens, Romains, chevaliers, Far West, Napoléon, Inde, Chine, Amérindiens. On choisit la scène à l'accueil ; les nouvelles portent l'étiquette « Nouveau ».
 
 - Puzzle de 9 ou 16 pièces, à glisser ou à toucher ; au niveau 2, certaines pièces sont à l'envers.
 - Explications lues à voix haute pour chaque trouvaille et chaque erreur.

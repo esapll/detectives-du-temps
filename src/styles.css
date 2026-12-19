@@ -30,7 +30,14 @@ button.main{background:var(--blue);border-color:var(--blue);color:light-dark(#ff
 .th .tx{padding:12px 14px 14px}
 .th h3{font-size:22px}
 .th small{display:block;color:var(--soft);font:600 14px Nunito,sans-serif;margin:2px 0 10px}
-.lv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lv{display:grid;gap:12px}
+.lvr{display:grid;gap:6px}
+.lvr>span{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font:600 17px Fredoka,Nunito,sans-serif}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc button{position:relative;aspect-ratio:4/3;min-height:0;padding:0;border-radius:12px;border:3px solid var(--line);background-size:cover;background-position:center;overflow:hidden}
+.sc button::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 32.5%,rgba(255,255,255,.6) 33%,transparent 33.5%,transparent 66%,rgba(255,255,255,.6) 66.5%,transparent 67%),linear-gradient(0deg,transparent 32.5%,rgba(255,255,255,.6) 33%,transparent 33.5%,transparent 66%,rgba(255,255,255,.6) 66.5%,transparent 67%)}
+.sc button:hover{border-color:var(--blue)}
+.new{position:absolute;top:5px;left:5px;z-index:1;background:var(--gold);color:#2a1a00;font:700 12px/1.6 Fredoka,Nunito,sans-serif;padding:0 8px;border-radius:999px;box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .lv button{display:grid;gap:0;padding:6px 8px;min-height:56px;line-height:1.2;font-size:16px}
 .lv button:hover{border-color:var(--blue)}
 .lv .stars{font-size:15px}
