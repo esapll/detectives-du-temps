@@ -39,9 +39,9 @@ test('chaque niveau de chaque époque se termine', async ({ page }) => {
   await page.goto('/');
   const themes = await page.locator('.th').count();
   for (let i = 0; i < themes; i++) {
-    // Chaque niveau deux fois : le jeu alterne entre ses deux scènes.
+    // Chaque niveau deux fois : d'abord la deuxième scène (V), puis la première (L).
     for (let l = 0; l < 4; l++) {
-      await page.locator(`button[data-i="${i}"][data-l="${l % 2}"]`).click();
+      await page.locator(`button[data-i="${i}"][data-l="${l % 2}"][data-v="${l < 2 ? 1 : 0}"]`).click();
       await solvePuzzle(page);
       await expect(page.locator('#scene')).toBeVisible({ timeout: 5000 });
       for (let k = 0; k < 3; k++) {

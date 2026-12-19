@@ -24,16 +24,21 @@ export const score = (hints: number, errs: number): number => Math.max(1, 3 - hi
 
 /**
  * Scène à jouer pour ce niveau : 1 = la deuxième scène (V), 0 = la première (L).
- * On commence par la deuxième (la plus récente), puis on alterne à chaque partie.
+ * Sans choix, on commence par la deuxième (la plus récente), puis on alterne à chaque partie.
+ * Si l'enfant touche une scène précise à l'accueil (chosen), la suivante sera l'autre.
  */
 const SKEY = 'detectives-scene';
 let scenes: Record<string, number> = {};
 try { scenes = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch { scenes = {}; }
 
-export function nextScene(id: string, level: number): 0 | 1 {
+export function nextScene(id: string, level: number, chosen?: 0 | 1): 0 | 1 {
   const key = `${id}-${level}`;
-  const v = scenes[key] === 0 ? 0 : 1;
+  const v = chosen ?? (scenes[key] === 0 ? 0 : 1);
   scenes[key] = 1 - v;
+  scenes[`${key}-${v}-vu`] = 1;
   try { localStorage.setItem(SKEY, JSON.stringify(scenes)); } catch { /* stockage indisponible */ }
   return v;
 }
+
+/** Vrai si cette scène n'a encore jamais été jouée sur cet appareil (étiquette « Nouveau » sur les deuxièmes scènes). */
+export const isNew = (id: string, level: number, v: 0 | 1): boolean => !scenes[`${id}-${level}-${v}-vu`];

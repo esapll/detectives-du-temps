@@ -3,7 +3,7 @@ import { finish } from './art/kit';
 import { THEMES } from './scenes';
 import type { Level, Theme } from './types';
 import { fanfare, hush, say, voice } from './game/sound';
-import { getStars, migrate, nextScene, saveStars, score, starStr } from './game/stars';
+import { getStars, isNew, migrate, nextScene, saveStars, score, starStr } from './game/stars';
 import { mountPuzzle, shuffle } from './game/puzzle';
 import { mountInvestigation } from './game/investigate';
 
@@ -41,19 +41,24 @@ function bubble(title: string, txt: string, cls = '') {
 
 function home() {
   G.puzzle?.destroy();
+  // Chaque niveau montre ses deux scènes en vignettes : on touche celle qu'on veut jouer.
   $('#themes').innerHTML = THEMES.map((t, i) =>
-    `<div class="th"><div class="im" style='background-image:${t.L[0].url}'></div><div class="tx"><h3>${t.name}</h3><small>${t.era}</small><div class="lv">${[0, 1].map((l) =>
-      `<button data-i="${i}" data-l="${l}">Niveau ${l + 1}<span class="stars">${starStr(getStars(t.id, l))}</span></button>`).join('')}</div></div></div>`).join('');
+    `<div class="th"><div class="tx"><h3>${t.name}</h3><small>${t.era}</small><div class="lv">${[0, 1].map((l) =>
+      `<div class="lvr"><span>Niveau ${l + 1}<span class="stars">${starStr(getStars(t.id, l))}</span></span><div class="sc">${([1, 0] as const).map((v) => {
+        const lv = (v ? t.V : t.L)[l];
+        const name = `${t.name}, niveau ${l + 1}${lv.title ? ', ' + lv.title : ''}`;
+        return `<button data-i="${i}" data-l="${l}" data-v="${v}" aria-label="${name}" style='background-image:${lv.url}'>${v && isNew(t.id, l, v) ? '<b class="new">Nouveau</b>' : ''}</button>`;
+      }).join('')}</div></div>`).join('')}</div></div></div>`).join('');
   $('#home').hidden = false;
   $('#game').hidden = true;
   $('#ov').hidden = true;
   hush();
 }
 
-function start(i: number, l: number) {
+function start(i: number, l: number, v?: 0 | 1) {
   G.i = i; G.l = l; G.t = THEMES[i];
   // Deux scènes par niveau : on alterne pour qu'en rejouant, les intrus ne soient pas déjà connus.
-  G.lv = nextScene(G.t.id, l) ? G.t.V[l] : G.t.L[l];
+  G.lv = nextScene(G.t.id, l, v) ? G.t.V[l] : G.t.L[l];
   const t = G.t, lv = G.lv;
   $('#home').hidden = true; $('#game').hidden = false; $('#ov').hidden = true;
   $('#gname').textContent = t.name + (lv.title ? ' · ' + lv.title : '');
@@ -166,7 +171,7 @@ function win() {
 /* ---------- Événements ---------- */
 $('#themes').addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest('button[data-l]') as HTMLElement | null;
-  if (b) start(+b.dataset.i!, +b.dataset.l!);
+  if (b) start(+b.dataset.i!, +b.dataset.l!, b.dataset.v === '0' ? 0 : 1);
 });
 document.querySelectorAll<HTMLButtonElement>('.lvl button').forEach((b) => b.addEventListener('click', () => {
   G.n = +b.dataset.n!;

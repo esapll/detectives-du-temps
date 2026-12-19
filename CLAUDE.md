@@ -21,7 +21,7 @@ Si Chromium n'est pas installé par Playwright : `PW_CHROMIUM=/chemin/vers/chrom
 ## Organisation
 
 - `src/scenes/<époque>.ts` : une époque = 2 niveaux (`L[0]`, `L[1]`), chacun avec son SVG, ses 3 intrus (`a`) et ses leurres (`d`).
-- `src/scenes/v2/<époque>.ts` : une **deuxième scène** pour chaque niveau (`V[0]`, `V[1]`). Le jeu alterne entre `L[l]` et `V[l]` à chaque partie (en commençant par `V`), pour qu'en rejouant les intrus ne soient pas déjà connus (`nextScene` dans `src/game/stars.ts`).
+- `src/scenes/v2/<époque>.ts` : une **deuxième scène** pour chaque niveau (`V[0]`, `V[1]`). L'accueil montre les deux scènes de chaque niveau en vignettes (étiquette « Nouveau » sur `V` tant qu'elle n'a pas été jouée) ; le bouton « Suivant » alterne entre `L[l]` et `V[l]` (`nextScene` dans `src/game/stars.ts`).
 - `src/art/kit.ts` : outils de dessin partagés (`sky`, `P` pour les personnages, `A`/`D`, `rep`, `shadow`) et `finish()` qui ajoute ombres, grain et lumière.
 - `src/game/` : `puzzle.ts`, `investigate.ts`, `sound.ts` (sons + voix), `stars.ts` (étoiles dans le navigateur).
 - `src/main.ts` : écrans et navigation. `index.html` + `src/styles.css` : interface.
