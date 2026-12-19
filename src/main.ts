@@ -3,12 +3,12 @@ import { finish } from './art/kit';
 import { THEMES } from './scenes';
 import type { Level, Theme } from './types';
 import { fanfare, hush, say, voice } from './game/sound';
-import { getStars, migrate, saveStars, score, starStr } from './game/stars';
+import { getStars, migrate, nextScene, saveStars, score, starStr } from './game/stars';
 import { mountPuzzle, shuffle } from './game/puzzle';
 import { mountInvestigation } from './game/investigate';
 
 // Prépare chaque scène : SVG final + version image pour les pièces du puzzle.
-THEMES.forEach((t) => t.L.forEach((l) => {
+THEMES.forEach((t) => [...t.L, ...t.V].forEach((l) => {
   l.full = finish(l.svg);
   l.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(l.full)}`;
   l.url = `url("${l.src}")`;
@@ -51,7 +51,9 @@ function home() {
 }
 
 function start(i: number, l: number) {
-  G.i = i; G.l = l; G.t = THEMES[i]; G.lv = G.t.L[l];
+  G.i = i; G.l = l; G.t = THEMES[i];
+  // Deux scènes par niveau : on alterne pour qu'en rejouant, les intrus ne soient pas déjà connus.
+  G.lv = nextScene(G.t.id, l) ? G.t.V[l] : G.t.L[l];
   const t = G.t, lv = G.lv;
   $('#home').hidden = true; $('#game').hidden = false; $('#ov').hidden = true;
   $('#gname').textContent = t.name + (lv.title ? ' · ' + lv.title : '');

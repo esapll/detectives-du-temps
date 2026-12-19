@@ -1,5 +1,6 @@
 import { sky, rep, A, D, P, glyph } from '../art/kit';
 import type { Theme } from '../types';
+import V from './v2/egypte';
 
 // Deux niveaux : L[0] = niveau 1, L[1] = niveau 2.
 // Chaque intrus est un groupe A(index, svg) ; chaque leurre un groupe D(index, svg).
@@ -35,6 +36,6 @@ ${A(2,`<path d="M146 377 h9 l-2 11 h-5Z" fill="#efe3c6"/><path d="M152 377 l3 -9
 a:[{n:'Brouette',t:"La brouette ! Elle a été inventée en Chine, bien après les pyramides. Les Égyptiens tiraient leurs charges sur des traîneaux."},
 {n:'Horloge',t:"L'horloge, cachée dans les hiéroglyphes ! Les Égyptiens lisaient l'heure avec l'ombre du soleil ou avec des horloges à eau."},
 {n:'Gobelet en plastique',t:"Le gobelet en plastique avec sa paille ! Le plastique a été inventé il y a environ 100 ans. Les Égyptiens buvaient dans des bols en terre cuite."}],
-d:["Les hiéroglyphes existaient bien : c'était l'écriture des Égyptiens, faite de petits dessins.","L'obélisque existait : une grande aiguille de pierre avec une pointe dorée.","Le sphinx existait : un lion à tête humaine qui gardait les pyramides.","Les Égyptiens tiraient les gros blocs de pierre sur des traîneaux en bois, avec des cordes.","Le scribe existait : il savait écrire et notait tout sur du papyrus.","Les Égyptiens adoraient les chats : c'étaient des animaux sacrés."]}]};
+d:["Les hiéroglyphes existaient bien : c'était l'écriture des Égyptiens, faite de petits dessins.","L'obélisque existait : une grande aiguille de pierre avec une pointe dorée.","Le sphinx existait : un lion à tête humaine qui gardait les pyramides.","Les Égyptiens tiraient les gros blocs de pierre sur des traîneaux en bois, avec des cordes.","Le scribe existait : il savait écrire et notait tout sur du papyrus.","Les Égyptiens adoraient les chats : c'étaient des animaux sacrés."]}],V};
 
 export default theme;

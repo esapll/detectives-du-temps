@@ -1,5 +1,6 @@
 import { sky, rep, A, D, P, glyph } from '../art/kit';
 import type { Theme } from '../types';
+import V from './v2/romains';
 
 // Deux niveaux : L[0] = niveau 1, L[1] = niveau 2.
 // Chaque intrus est un groupe A(index, svg) ; chaque leurre un groupe D(index, svg).
@@ -34,6 +35,6 @@ ${A(2,`<rect x="548" y="374" width="22" height="32" rx="2" fill="#3e5f3a"/><rect
 a:[{n:'Tomates',t:"Les tomates ! Elles viennent d'Amérique et sont arrivées en Europe il y a environ 500 ans. Les Romains n'en avaient jamais mangé."},
 {n:'Lunettes de vue',t:"Les lunettes de vue ! Elles ont été inventées il y a environ 700 ans, bien après les Romains."},
 {n:'Poubelle à roulettes',t:"La poubelle à roulettes ! Elle est en plastique et n'existe que depuis environ 50 ans."}],
-d:["L'aqueduc existait : ce grand pont amenait l'eau jusqu'à la ville.","Les Romains mangeaient du pain rond comme celui-ci : on en a retrouvé à Pompéi !","Les grenades étaient des fruits que les Romains connaissaient bien.","On vendait du poisson au marché ; les Romains adoraient une sauce au poisson, le garum.","Ce sont des citoyens romains habillés d'une toge, un grand drap drapé autour du corps.","Les fontaines publiques donnaient de l'eau à tout le monde dans la ville."]}]};
+d:["L'aqueduc existait : ce grand pont amenait l'eau jusqu'à la ville.","Les Romains mangeaient du pain rond comme celui-ci : on en a retrouvé à Pompéi !","Les grenades étaient des fruits que les Romains connaissaient bien.","On vendait du poisson au marché ; les Romains adoraient une sauce au poisson, le garum.","Ce sont des citoyens romains habillés d'une toge, un grand drap drapé autour du corps.","Les fontaines publiques donnaient de l'eau à tout le monde dans la ville."]}],V};
 
 export default theme;

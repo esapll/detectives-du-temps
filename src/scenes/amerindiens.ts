@@ -1,5 +1,6 @@
 import { sky, rep, A, D, P, glyph } from '../art/kit';
 import type { Theme } from '../types';
+import V from './v2/amerindiens';
 
 // Deux niveaux : L[0] = niveau 1, L[1] = niveau 2.
 // Chaque intrus est un groupe A(index, svg) ; chaque leurre un groupe D(index, svg).
@@ -36,6 +37,6 @@ ${A(1,`<circle cx="494" cy="406" r="4.2" fill="#c8d43a"/><path d="M490.5 404 q3.
 a:[{n:'Boîte aux lettres',t:"La boîte aux lettres, près de la maison ! La poste est arrivée bien plus tard. Les Amérindiens envoyaient leurs messages par des messagers ou des signaux de fumée."},
 {n:'Balle de tennis',t:"La balle de tennis, cachée parmi les courges ! Elle est bien plus récente. Les Amérindiens jouaient à un jeu de balle avec des bâtons : l'ancêtre de la crosse."},
 {n:'Pylône électrique',t:"Le pylône électrique, tout au loin sur la colline ! L'électricité est arrivée il y a moins de 150 ans."}],
-d:["Les maisons en écorce existaient : on les construisait avec des branches et de l'écorce d'arbre.","Le canoë en écorce de bouleau a été inventé par les Amérindiens.","Le maïs vient d'Amérique : les Amérindiens le cultivaient depuis des milliers d'années.","Les courges et les citrouilles poussaient déjà dans les champs des Amérindiens.","Le cerf vivait dans les forêts ; on le chassait pour sa viande et sa peau.","On faisait sécher les poissons au soleil pour les garder longtemps."]}]};
+d:["Les maisons en écorce existaient : on les construisait avec des branches et de l'écorce d'arbre.","Le canoë en écorce de bouleau a été inventé par les Amérindiens.","Le maïs vient d'Amérique : les Amérindiens le cultivaient depuis des milliers d'années.","Les courges et les citrouilles poussaient déjà dans les champs des Amérindiens.","Le cerf vivait dans les forêts ; on le chassait pour sa viande et sa peau.","On faisait sécher les poissons au soleil pour les garder longtemps."]}],V};
 
 export default theme;

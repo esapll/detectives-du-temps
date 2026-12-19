@@ -1,5 +1,6 @@
 import { sky, rep, A, D, P, glyph } from '../art/kit';
 import type { Theme } from '../types';
+import V from './v2/farwest';
 
 // Deux niveaux : L[0] = niveau 1, L[1] = niveau 2.
 // Chaque intrus est un groupe A(index, svg) ; chaque leurre un groupe D(index, svg).
@@ -35,6 +36,6 @@ ${A(0,`<path d="M162 406 V378" stroke="#6b5a4a" stroke-width="3.5"/><path d="M15
 a:[{n:'Parcmètre',t:"Le parcmètre ! Il sert à payer pour garer sa voiture. Il a été inventé il y a environ 90 ans : au Far West, on attachait son cheval à la barrière."},
 {n:'Antenne de télé',t:"L'antenne de télévision, sur le toit du magasin ! La télévision a été inventée il y a environ 100 ans, bien après le Far West."},
 {n:'Canette de soda',t:"La canette de soda, au milieu des bouteilles ! Elle a moins de 100 ans. Au Far West, on buvait dans des bouteilles en verre."}],
-d:["Piège ! Le télégraphe existait déjà au Far West : les messages voyageaient dans les fils.","Le bureau du shérif existait : c'est lui qui faisait respecter la loi en ville.","L'affiche « Wanted » servait à chercher les bandits.","Le château d'eau en bois servait à remplir les locomotives à vapeur.","Les familles traversaient l'Amérique dans des chariots bâchés.","L'abreuvoir permettait aux chevaux de boire pendant que les cowboys faisaient leurs courses."]}]};
+d:["Piège ! Le télégraphe existait déjà au Far West : les messages voyageaient dans les fils.","Le bureau du shérif existait : c'est lui qui faisait respecter la loi en ville.","L'affiche « Wanted » servait à chercher les bandits.","Le château d'eau en bois servait à remplir les locomotives à vapeur.","Les familles traversaient l'Amérique dans des chariots bâchés.","L'abreuvoir permettait aux chevaux de boire pendant que les cowboys faisaient leurs courses."]}],V};
 
 export default theme;

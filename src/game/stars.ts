@@ -21,3 +21,19 @@ export const starStr = (k: number): string => '★'.repeat(k) + `<span class="e"
 
 /** 3 étoiles, moins 1 par indice, moins 1 à partir de 3 erreurs ; jamais moins d'1. */
 export const score = (hints: number, errs: number): number => Math.max(1, 3 - hints - (errs >= 3 ? 1 : 0));
+
+/**
+ * Scène à jouer pour ce niveau : 1 = la deuxième scène (V), 0 = la première (L).
+ * On commence par la deuxième (la plus récente), puis on alterne à chaque partie.
+ */
+const SKEY = 'detectives-scene';
+let scenes: Record<string, number> = {};
+try { scenes = JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch { scenes = {}; }
+
+export function nextScene(id: string, level: number): 0 | 1 {
+  const key = `${id}-${level}`;
+  const v = scenes[key] === 0 ? 0 : 1;
+  scenes[key] = 1 - v;
+  try { localStorage.setItem(SKEY, JSON.stringify(scenes)); } catch { /* stockage indisponible */ }
+  return v;
+}

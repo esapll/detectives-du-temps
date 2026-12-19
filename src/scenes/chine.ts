@@ -1,5 +1,6 @@
 import { sky, rep, A, D, P, glyph } from '../art/kit';
 import type { Theme } from '../types';
+import V from './v2/chine';
 
 // Deux niveaux : L[0] = niveau 1, L[1] = niveau 2.
 // Chaque intrus est un groupe A(index, svg) ; chaque leurre un groupe D(index, svg).
@@ -34,6 +35,6 @@ ${D(5,P(350,420,{c:'#3f6fb3',b:'#2b2b2b',sk:'#e0b48a',x:'<path d="M-20 -66 L0 -8
 a:[{n:'Moteur de bateau',t:"Le moteur de bateau, à l'arrière de la jonque ! Il a un peu plus de 100 ans. La jonque avançait grâce au vent dans ses voiles."},
 {n:'Tablette',t:"La tablette tactile, sur la table ! Elle a moins de 20 ans. Pour compter, on utilisait le boulier."},
 {n:'Ampoule',t:"L'ampoule électrique, cachée parmi les lanternes ! Elle a environ 145 ans. Les lanternes, elles, avaient une bougie à l'intérieur."}],
-d:["Les rizières en escalier existaient : le riz est la nourriture principale en Chine.","La jonque est un bateau chinois avec des voiles en forme d'éventail.","Les Chinois buvaient du thé depuis très longtemps, dans des maisons de thé.","La porcelaine bleue et blanche est une invention chinoise très célèbre.","Le boulier servait à compter : c'est une sorte de calculatrice avec des perles.","Le chapeau pointu en paille protégeait du soleil et de la pluie."]}]};
+d:["Les rizières en escalier existaient : le riz est la nourriture principale en Chine.","La jonque est un bateau chinois avec des voiles en forme d'éventail.","Les Chinois buvaient du thé depuis très longtemps, dans des maisons de thé.","La porcelaine bleue et blanche est une invention chinoise très célèbre.","Le boulier servait à compter : c'est une sorte de calculatrice avec des perles.","Le chapeau pointu en paille protégeait du soleil et de la pluie."]}],V};
 
 export default theme;
